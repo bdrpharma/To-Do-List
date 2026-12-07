@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Accent palettes — Tailwind's `brand-*` colors read these variables. */
+  :root {
+    --brand-50: 245 243 255; --brand-100: 237 233 254; --brand-200: 221 214 254; --brand-300: 196 181 253;
+    --brand-400: 167 139 250; --brand-500: 139 92 246; --brand-600: 124 58 237; --brand-700: 109 40 217;
+    --brand-800: 91 33 182; --brand-900: 76 29 149;
+
+    /* Chart roles (light). Mood is a diverging scale: red ← gray → blue. */
+    --mood-1: #d93a3b; --mood-2: #f19a9a; --mood-3: #c4c8d0; --mood-4: #84b9f3; --mood-5: #2370cd;
+    --mood-empty: #eef1f5;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  .dark {
+    --mood-1: #eb6263; --mood-2: #8f3b3e; --mood-3: #4a4f5c; --mood-4: #1f5fae; --mood-5: #4d9cf0;
+    --mood-empty: #1b2030;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+  }
+  [data-accent='blue'] {
+    --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254; --brand-300: 147 197 253;
+    --brand-400: 96 165 250; --brand-500: 59 130 246; --brand-600: 37 99 235; --brand-700: 29 78 216;
+    --brand-800: 30 64 175; --brand-900: 30 58 138;
+  }
+  [data-accent='emerald'] {
+    --brand-50: 236 253 245; --brand-100: 209 250 229; --brand-200: 167 243 208; --brand-300: 110 231 183;
+    --brand-400: 52 211 153; --brand-500: 16 185 129; --brand-600: 5 150 105; --brand-700: 4 120 87;
+    --brand-800: 6 95 70; --brand-900: 6 78 59;
+  }
+  [data-accent='rose'] {
+    --brand-50: 255 241 242; --brand-100: 255 228 230; --brand-200: 254 205 211; --brand-300: 253 164 175;
+    --brand-400: 251 113 133; --brand-500: 244 63 94; --brand-600: 225 29 72; --brand-700: 190 18 60;
+    --brand-800: 159 18 57; --brand-900: 136 19 55;
+  }
+  [data-accent='amber'] {
+    --brand-50: 255 251 235; --brand-100: 254 243 199; --brand-200: 253 230 138; --brand-300: 252 211 77;
+    --brand-400: 251 191 36; --brand-500: 245 158 11; --brand-600: 217 119 6; --brand-700: 180 83 9;
+    --brand-800: 146 64 14; --brand-900: 120 53 15;
+  }
+
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 transition-colors duration-300 dark:bg-ink-950 dark:text-slate-100;
+  }
+  ::selection { @apply bg-brand-500/25; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / .35) transparent; }
+  *:focus-visible { @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-white dark:ring-offset-ink-950; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-soft dark:border-white/[.06] dark:bg-ink-900 dark:shadow-none;
+  }
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400
+      transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/15
+      dark:border-white/10 dark:bg-ink-850 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-brand-500;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400; }
+  .muted { @apply text-slate-500 dark:text-slate-400; }
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 0% 0%, rgb(var(--brand-500) / .10) 0, transparent 45%),
+      radial-gradient(at 100% 0%, rgb(var(--brand-300) / .10) 0, transparent 40%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* Safe areas (notches, status bar, gesture bar) for the Android app and installed PWAs.
+     env() is 0px in normal browsers, so these are no-ops on the web. */
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .px-safe { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  .pt-safe-5 { padding-top: calc(1.25rem + env(safe-area-inset-top, 0px)); }
+  .pb-safe-5 { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+  .bottom-safe-4 { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+}

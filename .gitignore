@@ -1,0 +1,41 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+build/
+*.apk
+*.aab
+
+# Environment files and secrets — never commit these
+.env
+.env.*
+!.env.example
+*.local
+*.jks
+*.keystore
+keystore.properties
+*.pem
+*.p12
+*.key
+google-services.json
+
+# Android (machine-specific / generated)
+android/local.properties
+android/.gradle/
+android/.idea/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
